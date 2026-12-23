@@ -1,0 +1,71 @@
+---
+import { academyPath, type Course } from "../../data/academy";
+
+interface Props {
+  course: Course;
+  current?: string;
+}
+
+const { course, current } = Astro.props;
+const first = course.lessons[0];
+---
+
+<div
+  class="academy-progress"
+  data-academy-progress
+  data-course={course.id}
+  data-current={current}
+  data-lessons={JSON.stringify(
+    course.lessons.map(({ id, path }) => ({ id, path })),
+  )}
+>
+  <div data-progress-controls hidden>
+    <div class="academy-progress-label">
+      <span>Seu progresso</span>
+      <strong data-progress-count aria-live="polite">
+        0%
+      </strong>
+    </div>
+    <progress
+      value="0"
+      max={course.lessons.length}
+      aria-label="Aulas concluídas"
+    ></progress>
+    <div class="academy-progress-actions">
+      {current ? (
+        <button type="button" class="button" data-complete aria-pressed="false">
+          Marcar aula como concluída
+        </button>
+      ) : (
+        <a class="button" href={first.path} data-resume>
+          Começar curso
+        </a>
+      )}
+      <button type="button" class="academy-plain-button" data-reset hidden>
+        Reiniciar progresso
+      </button>
+    </div>
+    <p class="academy-note" data-storage-warning hidden>
+      O navegador bloqueou o armazenamento. O progresso desta página é
+      temporário.
+    </p>
+  </div>
+  {!current && (
+    <noscript>
+      <a class="button" href={first.path}>
+        Começar curso
+      </a>
+    </noscript>
+  )}
+  {current && (
+    <noscript>
+      <a class="underlined" href={`${academyPath}#${course.id}`}>
+        Ver todas as aulas
+      </a>
+    </noscript>
+  )}
+</div>
+
+<script>
+  import "../../scripts/academy-progress";
+</script>

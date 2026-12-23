@@ -1,0 +1,299 @@
+---
+import AcademyLayout from "../../layouts/AcademyLayout.astro";
+import Progress from "../../components/academy/Progress.astro";
+import Arrow from "../../components/Arrow.astro";
+import {
+  academyDisclosure,
+  academyPath,
+  courses,
+  videoDuration,
+} from "../../data/academy";
+import { WHATSAPP_URL } from "../../config/site";
+
+const [firstCourse] = courses;
+---
+
+<AcademyLayout
+  title="Academia Uberpeixes | Curso gratuito de aquarismo"
+  description="Conhecimento para aquários mais saudáveis. Aprenda aquarismo de água doce em um curso gratuito, com aulas em português e sem cadastro."
+  path={academyPath}
+>
+  <section class="academy-hero" aria-labelledby="academy-title">
+    <div class="academy-hero-copy">
+      <p class="academy-kicker">Aquarismo de água doce</p>
+      <h1 id="academy-title">
+        Academia
+        <br />
+        Uberpeixes
+      </h1>
+      <p class="academy-slogan">Conhecimento para aquários mais saudáveis.</p>
+      <a class="button" href={`#${firstCourse.id}`}>
+        Explorar o curso <Arrow />
+      </a>
+    </div>
+    <figure class="academy-hero-photo">
+      <img
+        src="/images/academy/aquario-plantado.webp"
+        srcset="/images/academy/aquario-plantado-640.webp 640w, /images/academy/aquario-plantado.webp 1280w"
+        sizes="(min-width: 900px) 56vw, 100vw"
+        width="1280"
+        height="731"
+        fetchpriority="high"
+        decoding="async"
+        alt="Aquário plantado com troncos, folhagens acima e abaixo da água e uma pequena cascata"
+      />
+      <figcaption>
+        <a href="https://commons.wikimedia.org/wiki/File:Nature_Aquarium_Aquascape.jpg">
+          Foto de Dileepkumardr · CC0
+        </a>
+      </figcaption>
+    </figure>
+  </section>
+
+  {courses.map((course) => (
+    <section
+      class="academy-course"
+      id={course.id}
+      data-academy-course
+      aria-labelledby={`${course.id}-title`}
+    >
+      <div class="academy-course-heading">
+        <div>
+          <p class="academy-kicker">{course.level} · Gratuito · Sem cadastro</p>
+          <h2 id={`${course.id}-title`}>{course.title}</h2>
+          <p>{course.summary}</p>
+          <ul class="academy-course-details" aria-label="Estrutura do curso">
+            <li>{course.modules.length} módulos</li>
+            <li>{course.lessons.length} aulas</li>
+            <li>No seu ritmo</li>
+          </ul>
+        </div>
+        <Progress course={course} />
+      </div>
+
+      <div class="academy-curriculum">
+        <aside
+          class="academy-module-index"
+          aria-labelledby={`${course.id}-index`}
+        >
+          <h3 id={`${course.id}-index`}>Módulos</h3>
+          <nav aria-label="Módulos do curso">
+            <ol role="list">
+              {course.modules.map((module) => (
+                <li>
+                  <a href={`#${course.id}-${module.id}`}>
+                    <span aria-hidden="true">
+                      {String(module.order).padStart(2, "0")}
+                    </span>
+                    {module.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+        <div>
+          <div class="academy-catalog-heading">
+            <h3>Aulas do curso</h3>
+            <div class="academy-catalog-tools" data-catalog-tools hidden>
+              <label for={`${course.id}-search`}>Buscar aulas</label>
+              <input
+                id={`${course.id}-search`}
+                type="search"
+                data-academy-search
+                placeholder="Ex.: ciclagem, filtros, pH"
+              />
+              <button
+                type="button"
+                class="academy-plain-button"
+                data-thumbnail-toggle
+                aria-pressed="false"
+                aria-describedby={`${course.id}-thumbnail-note`}
+              >
+                Exibir miniaturas do YouTube
+              </button>
+              <p id={`${course.id}-thumbnail-note`} class="academy-note">
+                As miniaturas são carregadas do YouTube quando você ativa essa
+                opção.
+              </p>
+            </div>
+            <p
+              class="academy-result"
+              data-search-count
+              role="status"
+              hidden
+            ></p>
+          </div>
+          {course.modules.map((module) => (
+            <section
+              class="academy-module"
+              data-academy-module
+              id={`${course.id}-${module.id}`}
+              aria-labelledby={`${course.id}-${module.id}-title`}
+            >
+              <div class="academy-module-heading">
+                <p class="academy-kicker">
+                  Módulo {String(module.order).padStart(2, "0")}
+                </p>
+                <h4 id={`${course.id}-${module.id}-title`}>{module.title}</h4>
+              </div>
+              <ol
+                class="academy-lessons"
+                start={module.lessons[0].order}
+                role="list"
+              >
+                {module.lessons.map((lesson) => (
+                  <li
+                    data-academy-lesson
+                    data-search={[
+                      module.title,
+                      lesson.title,
+                      lesson.summary,
+                      ...lesson.concepts,
+                      lesson.video.channel,
+                    ].join(" ")}
+                  >
+                    <a class="academy-lesson-link" href={lesson.path}>
+                      <span
+                        class="academy-thumb"
+                        data-thumbnail={lesson.video.thumbnail}
+                        aria-hidden="true"
+                      >
+                        <span>▶</span>
+                      </span>
+                      <span class="academy-lesson-info">
+                        <span class="academy-lesson-label">
+                          Aula {lesson.order} ·{" "}
+                          {videoDuration(lesson.video.durationSeconds)}{" "}
+                          <strong data-lesson-completed={lesson.id} hidden>
+                            · Concluída
+                          </strong>
+                        </span>
+                        <strong>{lesson.title}</strong>
+                        <span class="academy-note">{lesson.summary}</span>
+                      </span>
+                      <span class="academy-lesson-arrow" aria-hidden="true">
+                        <Arrow />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="academy-related" aria-labelledby="related-title">
+    <div>
+      <h2 id="related-title">Do estudo à montagem</h2>
+      <p>
+        Consulte os cuidados de cada espécie no catálogo. Para conhecer os
+        aquários, plantas e acessórios da loja, fale com a equipe.
+      </p>
+    </div>
+    <div class="academy-related-links">
+      <a class="underlined" href="/especies/">
+        Consultar espécies <Arrow />
+      </a>
+      <a
+        class="underlined"
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp da loja <Arrow />
+      </a>
+    </div>
+  </section>
+  <p class="academy-disclosure">{academyDisclosure}</p>
+</AcademyLayout>
+
+<script>
+  const normalize = (value: string) =>
+    value
+      .normalize("NFD")
+      .replace(/\p{Diacritic}/gu, "")
+      .toLocaleLowerCase("pt-BR");
+
+  for (const course of document.querySelectorAll<HTMLElement>(
+    "[data-academy-course]",
+  )) {
+    const search = course.querySelector<HTMLInputElement>(
+      "[data-academy-search]",
+    )!;
+    const status = course.querySelector<HTMLElement>("[data-search-count]")!;
+    const modules = Array.from(
+      course.querySelectorAll<HTMLElement>("[data-academy-module]"),
+    );
+    const thumbnailButton = course.querySelector<HTMLButtonElement>(
+      "[data-thumbnail-toggle]",
+    )!;
+    const thumbnailSlots =
+      course.querySelectorAll<HTMLElement>("[data-thumbnail]");
+    const lessonsByModule = modules.map((module) => ({
+      module,
+      lessons: Array.from(
+        module.querySelectorAll<HTMLElement>("[data-academy-lesson]"),
+        (item) => ({
+          item,
+          terms: normalize(item.dataset.search ?? ""),
+        }),
+      ),
+    }));
+
+    function filterLessons() {
+      const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      for (const { module, lessons } of lessonsByModule) {
+        let matches = 0;
+        for (const { item, terms } of lessons) {
+          const included = words.every((word) => terms.includes(word));
+          item.hidden = !included;
+          matches += Number(included);
+        }
+        module.hidden = matches === 0;
+        visible += matches;
+      }
+      status.hidden = words.length === 0;
+      status.textContent =
+        visible === 0
+          ? "Nenhuma aula encontrada."
+          : `${visible} ${visible === 1 ? "aula encontrada" : "aulas encontradas"}.`;
+    }
+
+    search.addEventListener("input", filterLessons);
+    course
+      .querySelector(".academy-module-index")
+      ?.addEventListener("click", (event) => {
+        const link = (event.target as Element).closest("a");
+        if (!link || !search.value) return;
+        search.value = "";
+        filterLessons();
+      });
+    filterLessons();
+
+    thumbnailButton.addEventListener("click", () => {
+      const show = thumbnailButton.getAttribute("aria-pressed") !== "true";
+      thumbnailButton.setAttribute("aria-pressed", String(show));
+      for (const slot of thumbnailSlots) {
+        if (!show) {
+          slot.querySelector("img")?.remove();
+          continue;
+        }
+        if (!slot.dataset.thumbnail) continue;
+        const img = new Image();
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", () => img.remove(), { once: true });
+        img.src = slot.dataset.thumbnail;
+        slot.prepend(img);
+      }
+    });
+    course.querySelector<HTMLElement>("[data-catalog-tools]")!.hidden = false;
+  }
+</script>

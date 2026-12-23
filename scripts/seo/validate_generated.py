@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
@@ -60,11 +61,11 @@ def applied_headers(rules, url):
             for value in values:result.update(directives(value))
     return result
 
-def validate(directory, production, animals, decision):
+def validate(directory, production, animals, decision, academy_paths):
     rules = header_rules((directory/'_headers').read_text())
     sitemap = ET.fromstring((directory/'sitemap.xml').read_text())
     locations = [node.text for node in sitemap.findall('{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-    ready = set(decision['ready']); expected = {'/','/especies/'} | {f'/especies/{slug}/' for slug in ready}
+    ready = set(decision['ready']); expected = {'/','/especies/'} | {f'/especies/{slug}/' for slug in ready} | academy_paths
     assert len(locations) == len(set(locations)), 'Duplicate sitemap URLs'
     assert set(locations) == ({SITE+path for path in expected} if production else set()), 'Wrong sitemap membership'
     robots = (directory/'robots.txt').read_text()
@@ -72,8 +73,8 @@ def validate(directory, production, animals, decision):
         assert 'Allow: /' in robots and 'Disallow: /' not in robots
         assert f'Sitemap: {SITE}/sitemap.xml' in robots
     else:assert 'Allow: /' in robots and 'Disallow: /' not in robots and 'Sitemap:' not in robots
-    paths = {'/':None,'/especies/':None, **{f"/especies/{a['slug']}/":a for a in animals}}
-    generated = {'/'+str(p.relative_to(directory).parent).strip('.')+'/' for p in directory.rglob('index.html')}
+    paths = {'/':None,'/especies/':None, **{f"/especies/{a['slug']}/":a for a in animals}, **dict.fromkeys(academy_paths)}
+    generated = {'/'+p.relative_to(directory).parent.as_posix().strip('.')+'/' for p in directory.rglob('index.html')}
     generated = {re.sub('/+', '/', p) for p in generated}
     assert generated == set(paths), ('Unexpected/missing HTML routes', generated ^ set(paths))
     titles = set(); descriptions = set(); bodies = set()
@@ -110,6 +111,15 @@ def main():
     decision = json.loads((ROOT/'docs/seo-indexacao.json').read_text())
     assert {a['slug'] for a in animals} == set(decision['ready']) | set(decision['blocked'])
     assert not set(decision['ready']) & set(decision['blocked'])
+    academy_paths = {'/academia/'}
+    for course_file in sorted((ROOT/'src/data/academy').glob('*.json')):
+        if course_file.stem.endswith('-videos'):
+            continue
+        course = json.loads(course_file.read_text(encoding='utf-8'))
+        academy_paths.update(
+            f"/academia/{course['id']}/{lesson['id']}/"
+            for module in course['modules'] for lesson in module['lessons']
+        )
     for animal in animals:
         assert (animal['status']=='reviewed') == (animal['slug'] in decision['ready'])
         biology = {k:v for k,v in animal.items() if k!='status'}
@@ -123,14 +133,16 @@ def main():
         'local-default':{},
     }
     (ROOT/'.astro').mkdir(exist_ok=True)
+    npm = shutil.which('npm')
+    assert npm, 'npm not found on PATH'
     with tempfile.TemporaryDirectory(prefix='seo-audit-', dir=ROOT/'.astro') as cache:
         for name, values in scenarios.items():
             env = dict(os.environ)
             for key in ['CF_PAGES','CF_PAGES_BRANCH','SITE_DEPLOYMENT']:env.pop(key,None)
             env.update(values);env['ASTRO_TELEMETRY_DISABLED']='1'
             output = Path(cache)/name
-            r = subprocess.run(['npm','run','build','--','--outDir',str(output)],cwd=ROOT,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+            r = subprocess.run([npm,'run','build','--','--outDir',str(output)],cwd=ROOT,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
             assert r.returncode==0, r.stdout
-            results[name]=validate(output,name=='cloudflare-production',animals,decision)
+            results[name]=validate(output,name=='cloudflare-production',animals,decision,academy_paths)
     print(json.dumps(results,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()
