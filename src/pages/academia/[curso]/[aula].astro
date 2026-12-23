@@ -175,28 +175,27 @@ const coursePath = `${academyPath}#${course.id}`;
 </AcademyLayout>
 
 <script>
+  import { createYouTubePlayer } from "../../../scripts/academy-youtube";
+
   const player = document.querySelector<HTMLElement>("[data-academy-player]");
   const cover = player?.querySelector<HTMLElement>("[data-player-cover]");
   const load = player?.querySelector<HTMLButtonElement>("[data-load-player]");
   const hide = document.querySelector<HTMLButtonElement>("[data-hide-player]");
-  if (player && cover && load && hide) {
-    const frame = document.createElement("iframe");
-    frame.title = player.dataset.title ?? "Vídeo da aula no YouTube";
-    frame.allow =
-      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
+  const videoId = player?.dataset.video;
+  if (player && cover && load && hide && videoId) {
     load.hidden = false;
     load.addEventListener("click", () => {
-      frame.src = `https://www.youtube-nocookie.com/embed/${player.dataset.video}`;
+      const frame = createYouTubePlayer(
+        videoId,
+        player.dataset.title ?? "Vídeo da aula no YouTube",
+      );
       player.append(frame);
       cover.hidden = true;
       hide.hidden = false;
       frame.focus();
     });
     hide.addEventListener("click", () => {
-      frame.remove();
-      frame.removeAttribute("src");
+      player.querySelector("iframe")?.remove();
       cover.hidden = false;
       load.focus();
       hide.hidden = true;
