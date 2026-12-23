@@ -8,6 +8,8 @@ Em 22/12/2026, as páginas públicas de cada vídeo retornaram `playabilityStatu
 
 A adequação temática foi conferida pelo título e pela descrição pública, quando disponível. Essa conferência não equivale a assistir todos os vídeos de ponta a ponta. Os textos das aulas são independentes e não atribuem explicações aos criadores. Exemplos de produtos, montagens e faunas são do contexto de cada criador. O site usa o [player oficial em modo de privacidade aprimorada](https://support.google.com/youtube/answer/171780?hl=pt-BR), carregado após ação do visitante.
 
+Na lista de aulas, o botão de miniaturas carrega as imagens oficiais do YouTube sob demanda. Cada card abre seu próprio player ao selecionar **Reproduzir aqui**. O catálogo mantém um player aberto por vez e o remove quando o visitante o fecha, troca de aula em vídeo ou aplica um filtro que oculta o card.
+
 Os 20 vídeos inicialmente indicados foram mantidos. Entre as alternativas, [5 ERROS MAIS COMUNS AO PLANTAR NO AQUÁRIO NOVO](https://www.youtube.com/watch?v=ubc1sAvj5Dw), do canal Pedra e Raiz, foi descartado por incorporação desativada (`playableInEmbed: false`, oEmbed HTTP 401). A alternativa de plantio foi completada com o vídeo de ABC do Aquarismo registrado na aula 18.
 
 ## Vídeos por aula

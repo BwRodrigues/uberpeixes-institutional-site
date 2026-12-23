@@ -108,13 +108,13 @@ const [firstCourse] = courses;
                 class="academy-plain-button"
                 data-thumbnail-toggle
                 aria-pressed="false"
-                aria-describedby={`${course.id}-thumbnail-note`}
+                aria-describedby={`${course.id}-youtube-note`}
               >
                 Exibir miniaturas do YouTube
               </button>
-              <p id={`${course.id}-thumbnail-note`} class="academy-note">
-                As miniaturas são carregadas do YouTube quando você ativa essa
-                opção.
+              <p id={`${course.id}-youtube-note`} class="academy-note">
+                Seu navegador se conecta ao YouTube ao exibir as miniaturas ou
+                reproduzir uma aula.
               </p>
             </div>
             <p
@@ -144,6 +144,7 @@ const [firstCourse] = courses;
               >
                 {module.lessons.map((lesson) => (
                   <li
+                    class="academy-lesson-card"
                     data-academy-lesson
                     data-search={[
                       module.title,
@@ -153,14 +154,43 @@ const [firstCourse] = courses;
                       lesson.video.channel,
                     ].join(" ")}
                   >
-                    <a class="academy-lesson-link" href={lesson.path}>
-                      <span
-                        class="academy-thumb"
+                    <div
+                      class="academy-card-video"
+                      data-card-video
+                      data-video={lesson.video.id}
+                      data-title={`YouTube: ${lesson.video.title}`}
+                    >
+                      <div
+                        class="academy-card-stage"
+                        data-card-stage
                         data-thumbnail={lesson.video.thumbnail}
-                        aria-hidden="true"
                       >
-                        <span>▶</span>
-                      </span>
+                        <button
+                          type="button"
+                          class="academy-card-play"
+                          data-card-play
+                          aria-label={`Reproduzir aqui: ${lesson.title}`}
+                          aria-describedby={`${course.id}-youtube-note`}
+                          hidden
+                        >
+                          <span>Reproduzir aqui</span>
+                        </button>
+                        <noscript>
+                          <a class="academy-card-play" href={lesson.video.url}>
+                            <span>Assistir no YouTube</span>
+                          </a>
+                        </noscript>
+                      </div>
+                      <button
+                        type="button"
+                        class="academy-plain-button"
+                        data-card-close
+                        hidden
+                      >
+                        Fechar player
+                      </button>
+                    </div>
+                    <a class="academy-lesson-link" href={lesson.path}>
                       <span class="academy-lesson-info">
                         <span class="academy-lesson-label">
                           Aula {lesson.order} ·{" "}
@@ -212,11 +242,33 @@ const [firstCourse] = courses;
 </AcademyLayout>
 
 <script>
+  import { createYouTubePlayer } from "../../scripts/academy-youtube";
+
   const normalize = (value: string) =>
     value
       .normalize("NFD")
       .replace(/\p{Diacritic}/gu, "")
       .toLocaleLowerCase("pt-BR");
+
+  let activePlayer:
+    | {
+        card: HTMLElement;
+        frame: HTMLIFrameElement;
+        play: HTMLButtonElement;
+        close: HTMLButtonElement;
+      }
+    | undefined;
+
+  function closePlayer(restoreFocus = false) {
+    if (!activePlayer) return;
+    activePlayer.frame.remove();
+    activePlayer.play.hidden = false;
+    activePlayer.close.hidden = true;
+    if (restoreFocus) activePlayer.play.focus();
+    activePlayer = undefined;
+  }
+
+  window.addEventListener("pagehide", () => closePlayer());
 
   for (const course of document.querySelectorAll<HTMLElement>(
     "[data-academy-course]",
@@ -251,6 +303,7 @@ const [firstCourse] = courses;
         let matches = 0;
         for (const { item, terms } of lessons) {
           const included = words.every((word) => terms.includes(word));
+          if (!included && activePlayer?.card === item) closePlayer();
           item.hidden = !included;
           matches += Number(included);
         }
@@ -275,6 +328,34 @@ const [firstCourse] = courses;
       });
     filterLessons();
 
+    for (const media of course.querySelectorAll<HTMLElement>(
+      "[data-card-video]",
+    )) {
+      const card = media.closest<HTMLElement>("[data-academy-lesson]")!;
+      const stage = media.querySelector<HTMLElement>("[data-card-stage]")!;
+      const play = media.querySelector<HTMLButtonElement>("[data-card-play]")!;
+      const close =
+        media.querySelector<HTMLButtonElement>("[data-card-close]")!;
+      const videoId = media.dataset.video;
+      if (!videoId) continue;
+
+      play.hidden = false;
+      play.addEventListener("click", () => {
+        closePlayer();
+        const frame = createYouTubePlayer(
+          videoId,
+          media.dataset.title ?? "Vídeo da aula no YouTube",
+          true,
+        );
+        stage.append(frame);
+        play.hidden = true;
+        close.hidden = false;
+        activePlayer = { card, frame, play, close };
+        frame.focus();
+      });
+      close.addEventListener("click", () => closePlayer(true));
+    }
+
     thumbnailButton.addEventListener("click", () => {
       const show = thumbnailButton.getAttribute("aria-pressed") !== "true";
       thumbnailButton.setAttribute("aria-pressed", String(show));
@@ -290,8 +371,8 @@ const [firstCourse] = courses;
         img.decoding = "async";
         img.referrerPolicy = "no-referrer";
         img.addEventListener("error", () => img.remove(), { once: true });
-        img.src = slot.dataset.thumbnail;
         slot.prepend(img);
+        img.src = slot.dataset.thumbnail;
       }
     });
     course.querySelector<HTMLElement>("[data-catalog-tools]")!.hidden = false;
