@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { canonicalUrl } from "../config/site";
 import { species, isPublishable } from "../data/species";
+import { academyPath, courses } from "../data/academy";
 import { productionIndexingEnabled } from "../config/indexing";
 export const GET: APIRoute = () => {
   // Do not submit unreviewed/noindex scientific profiles to search engines.
@@ -8,6 +9,8 @@ export const GET: APIRoute = () => {
   const paths = productionIndexingEnabled
     ? [
         "/",
+        academyPath,
+        ...courses.flatMap(({ lessons }) => lessons.map(({ path }) => path)),
         ...(reviewed.length
           ? [
               "/especies/",

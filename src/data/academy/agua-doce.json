@@ -1,0 +1,488 @@
+{
+  "id": "aquarismo-agua-doce",
+  "title": "Aquarismo de Água Doce — Do Zero ao Básico",
+  "level": "Iniciante",
+  "summary": "Planeje o seu primeiro aquário de água doce, aprenda a cuidar da água e construa uma rotina que respeite as necessidades dos peixes.",
+  "modules": [
+    {
+      "id": "primeiros-passos",
+      "title": "Primeiros passos",
+      "lessons": [
+        {
+          "id": "meu-primeiro-aquario",
+          "title": "Meu primeiro aquário",
+          "summary": "Monte um plano e um orçamento antes de escolher o tanque e os peixes.",
+          "objective": "Definir um projeto que caiba no espaço, no orçamento e na rotina da casa, com tamanho adequado à fauna adulta.",
+          "body": [
+            "Comece pelas espécies que pretende manter. Confira o tamanho adulto, a necessidade de cardume e o espaço de natação de cada uma. Um aquário pequeno costuma oscilar mais depressa em temperatura e qualidade da água. O formato e o espaço útil também importam, mesmo entre tanques de mesma litragem.",
+            "Liste os custos de montagem e os recorrentes: tanque e móvel, filtragem, iluminação, condicionamento, testes, energia e alimento. Planeje quem cuidará do aquário nas férias. Escolha um local nivelado, longe de sol direto, com acesso para manutenção. Monte e cicle o sistema vazio antes de comprar os peixes."
+          ],
+          "concepts": [
+            "Tamanho adulto e espaço de natação",
+            "Investimento inicial e manutenção",
+            "Estabilidade da água"
+          ],
+          "tip": "Antes de ir à loja, anote as medidas do local e leve uma lista curta de espécies de interesse para comparar as exigências.",
+          "checklist": [
+            "Medir o local e verificar o apoio do tanque",
+            "Estimar os custos da montagem e da rotina",
+            "Consultar as fichas das espécies adultas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipamentos",
+      "title": "Equipamentos e acessórios",
+      "lessons": [
+        {
+          "id": "tipos-de-filtros",
+          "title": "Tipos de filtros",
+          "summary": "Compare formatos de filtro e as três funções da filtragem.",
+          "objective": "Escolher um filtro compatível com o espaço, a carga de resíduos e a correnteza que a fauna tolera.",
+          "body": [
+            "A filtragem mecânica retém partículas. A biológica oferece superfícies colonizadas por microrganismos que processam compostos nitrogenados. A química usa mídias como carvão ativado para uma finalidade específica. Um filtro pode combinar as três, e a necessidade de mídia química depende do projeto.",
+            "Filtros internos, de esponja, externos de cascata e canisters ocupam espaços diferentes e exigem rotinas de limpeza distintas. Compare a vazão com as mídias instaladas, a movimentação da superfície e a facilidade de desmontagem. Peixes de águas calmas ou alevinos podem precisar de fluxo mais suave e proteção na entrada."
+          ],
+          "concepts": [
+            "Filtragem mecânica, biológica e química",
+            "Vazão e correnteza",
+            "Troca gasosa na superfície"
+          ],
+          "tip": "Imagine a limpeza antes de comprar. Confira se dá para retirar as mídias e acessar o rotor ou a esponja sem desmontar o aquário.",
+          "checklist": [
+            "Definir a correnteza apropriada à fauna",
+            "Identificar a função de cada mídia",
+            "Planejar o acesso para limpeza"
+          ]
+        },
+        {
+          "id": "escolhendo-o-substrato",
+          "title": "Escolhendo o substrato",
+          "summary": "Relacione tamanho dos grãos, composição e necessidades das plantas e dos peixes.",
+          "objective": "Selecionar um fundo que permita o comportamento natural da fauna e seja compatível com o plantio e a manutenção.",
+          "body": [
+            "Substratos inertes tendem a interferir pouco na composição da água. Materiais calcários podem elevar a dureza, e solos ativos podem alterá-la em outro sentido. Confira a finalidade e as instruções do material antes de combinar camadas ou lavar o conteúdo da embalagem.",
+            "Pense em quem usa o fundo do aquário. Peixes que remexem o substrato precisam de grãos apropriados e sem arestas que possam machucá-los. Plantas enraizadas e plantas fixadas a troncos têm exigências diferentes. Reserve áreas acessíveis para recolher resíduos e considere a iluminação de acordo com as plantas escolhidas."
+          ],
+          "concepts": [
+            "Substrato inerte e solo ativo",
+            "Granulometria e comportamento de fundo",
+            "Plantas enraizadas e epífitas"
+          ],
+          "tip": "Teste a montagem a seco. Veja onde restos de alimento poderiam se acumular e onde a mangueira de manutenção alcançará.",
+          "checklist": [
+            "Conferir a composição do substrato",
+            "Comparar o tamanho dos grãos com a fauna prevista",
+            "Separar áreas de plantio e limpeza"
+          ]
+        },
+        {
+          "id": "aquecimento-e-termostato",
+          "title": "Aquecimento e termostato",
+          "summary": "Estabilize a temperatura e aprenda a conferi-la com um termômetro independente.",
+          "objective": "Montar um sistema de controle térmico adequado às espécies e às variações da casa.",
+          "body": [
+            "Compare a faixa térmica de todas as espécies planejadas e observe quanto a temperatura do cômodo muda entre dia e noite. Escolha o aquecedor conforme o volume e a diferença para o ambiente. Instale o equipamento no local e na profundidade indicados pelo fabricante, em uma região com circulação suficiente para distribuir calor.",
+            "Compare o ajuste do termostato com um termômetro em outro ponto do tanque. Registre o valor em horários diferentes nos primeiros dias. Água mais quente retém menos oxigênio dissolvido, então observe a movimentação da superfície em períodos quentes. Antes de baixar o nível da água, desligue o aquecedor e siga o tempo de resfriamento do manual."
+          ],
+          "concepts": [
+            "Faixa térmica por espécie",
+            "Aquecedor, termostato e termômetro",
+            "Temperatura e oxigenação"
+          ],
+          "tip": "Anote temperatura e horário na mesma folha usada para os testes de água. Tendências ajudam a perceber problemas antes de uma falha completa.",
+          "checklist": [
+            "Consultar a faixa térmica das espécies",
+            "Fixar um termômetro separado",
+            "Medir a temperatura em horários diferentes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "montagem",
+      "title": "Montagem do aquário",
+      "lessons": [
+        {
+          "id": "montagem-de-um-aquario-natural",
+          "title": "Montagem de um aquário natural",
+          "summary": "Organize substrato, rochas, troncos e plantas com espaço para circulação e limpeza.",
+          "objective": "Planejar e executar a montagem a seco antes do enchimento, com um layout estável e compatível com a fauna.",
+          "body": [
+            "Desenhe áreas de natação, refúgios e caminhos para a água circular. Posicione pedras e troncos de forma estável, considerando que peixes podem escavar o substrato. Use materiais compatíveis com aquários e com os parâmetros desejados. Deixe espaço para alcançar o vidro e as entradas do filtro.",
+            "Organize o plantio conforme o porte das plantas e a luz disponível em cada região. Encha devagar sobre um prato ou proteção para evitar revolver o fundo. Ligue a filtragem, confira vazamentos e observe se a superfície se movimenta. O próximo passo é ciclar o sistema sem peixe e acompanhar os testes."
+          ],
+          "concepts": [
+            "Montagem a seco",
+            "Refúgios, circulação e espaço aberto",
+            "Enchimento gradual"
+          ],
+          "tip": "Fotografe o layout ainda seco para decidir onde passar a mangueira do filtro e o termômetro antes do enchimento.",
+          "checklist": [
+            "Verificar a estabilidade dos elementos pesados",
+            "Reservar acesso para manutenção",
+            "Conferir circulação e vazamentos após encher"
+          ]
+        },
+        {
+          "id": "preparacao-da-agua",
+          "title": "Preparação e condicionamento da água",
+          "summary": "Prepare a água de reposição de acordo com a origem, a temperatura e a química do tanque.",
+          "objective": "Distinguir água potável de água pronta para aquário e preparar um volume conhecido para montagem ou troca.",
+          "body": [
+            "A água da rede pode conter cloro ou cloramina, usados na desinfecção. Identifique o tratamento do abastecimento e confira se o condicionador é apropriado. Meça a água antes de dosar e siga o rótulo. Deixar a água repousar é insuficiente quando há cloramina.",
+            "Use um recipiente exclusivo, sem resíduos de sabão. Compare temperatura e, quando relevante, pH e dureza da água preparada com os valores do aquário. Se usar água de osmose, planeje a remineralização adequada antes de adicionar. Registre a origem da água e reavalie a rotina quando o abastecimento mudar."
+          ],
+          "concepts": [
+            "Cloro e cloramina",
+            "Dose de acordo com o volume",
+            "Temperatura e dureza da água de reposição"
+          ],
+          "tip": "Marque no balde os volumes que usa com frequência. Isso facilita medir tanto a reposição como a dose do produto.",
+          "checklist": [
+            "Identificar a origem e o tratamento da água",
+            "Medir o volume a preparar",
+            "Comparar temperatura e parâmetros relevantes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ciclagem",
+      "title": "Ciclagem biológica",
+      "lessons": [
+        {
+          "id": "ciclo-do-nitrogenio",
+          "title": "Entendendo o ciclo do nitrogênio",
+          "summary": "Acompanhe amônia, nitrito e nitrato ao amadurecer o filtro sem peixes.",
+          "objective": "Explicar a nitrificação e usar uma sequência de testes para avaliar se o filtro biológico está pronto para receber fauna.",
+          "body": [
+            "Resíduos dos peixes e matéria orgânica em decomposição contribuem para a amônia. Microrganismos nitrificantes oxidam compostos amoniacais a nitrito, e outros convertem nitrito em nitrato. Eles crescem principalmente nas superfícies, incluindo as mídias do filtro, e dependem de circulação e oxigênio.",
+            "Cicle sem peixes e acompanhe amônia e nitrito com testes. Registre também o nitrato como parte do histórico, considerando a água de origem e a absorção pelas plantas. O sistema precisa demonstrar que consegue processar a carga usada na ciclagem, sem acúmulo detectável de amônia ou nitrito. Introduza a fauna aos poucos e continue medindo. O tempo necessário varia de tanque para tanque."
+          ],
+          "concepts": [
+            "Amônia, nitrito e nitrato",
+            "Bactérias nitrificantes e mídias",
+            "Ciclagem sem peixes e testes seriados"
+          ],
+          "tip": "Monte uma tabela com data, amônia, nitrito e nitrato para acompanhar o processo. Água transparente pode conter compostos invisíveis.",
+          "checklist": [
+            "Manter filtro e circulação em funcionamento",
+            "Registrar amônia e nitrito em sequência",
+            "Confirmar o processamento da carga antes da fauna"
+          ]
+        },
+        {
+          "id": "ciclagem-e-aceleradores",
+          "title": "Ciclagem tradicional e aceleradores biológicos",
+          "summary": "Compare formas de iniciar o biofiltro e use a mesma conferência por testes em qualquer método.",
+          "objective": "Escolher como iniciar a ciclagem sem peixes e reconhecer o que um inoculante pode ajudar a fazer.",
+          "body": [
+            "O filtro amadurece quando microrganismos encontram oxigênio, superfície e uma fonte de compostos nitrogenados. É possível iniciar sem produto comercial. Uma mídia madura de origem conhecida ou um inoculante apropriado pode ajudar a iniciar a colonização. O histórico sanitário da origem importa, pois materiais usados podem levar organismos indesejados.",
+            "Confira armazenamento e instruções se usar um produto. Compare a evolução dos testes com as condições do tanque, incluindo temperatura, circulação e pH. Mesmo com inoculante, confirme que amônia e nitrito ficam não detectáveis após o processamento da carga de teste antes de introduzir peixes. Prazo de embalagem e água límpida não comprovam prontidão."
+          ],
+          "concepts": [
+            "Colonização do biofiltro",
+            "Inoculação opcional",
+            "Confirmação por testes"
+          ],
+          "tip": "Registre qual método escolheu e a data de início. Se fizer uma mudança, marque-a na planilha para avaliar o efeito.",
+          "checklist": [
+            "Decidir como iniciar a ciclagem sem peixes",
+            "Verificar a procedência das mídias usadas",
+            "Acompanhar amônia e nitrito com testes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qualidade-da-agua",
+      "title": "Qualidade da água",
+      "lessons": [
+        {
+          "id": "parametros-basicos",
+          "title": "Parâmetros básicos do aquário",
+          "summary": "Aprenda o que pH, GH, KH e temperatura dizem sobre o ambiente das espécies.",
+          "objective": "Ler parâmetros em conjunto e identificar a faixa de condições que atende à fauna planejada.",
+          "body": [
+            "O pH indica acidez ou alcalinidade. O GH expressa dureza geral, principalmente a contribuição de cálcio e magnésio. Testes de KH estimam a alcalinidade em unidades de dureza carbonatada, o que ajuda a entender a resistência da água a alterações de pH. Temperatura influencia o metabolismo dos peixes e a disponibilidade de oxigênio.",
+            "Compare os resultados da água de origem e do aquário com referências das espécies. Estabilidade e compatibilidade vêm antes de perseguir um número isolado. Se o pH mudar, confirme a medição e investigue a origem. Ajustes abruptos podem estressar os animais, e valores iguais de pH podem vir de águas com durezas diferentes."
+          ],
+          "concepts": [
+            "pH e escala de acidez",
+            "GH e KH",
+            "Faixas adequadas às espécies"
+          ],
+          "tip": "Anote a unidade do teste. Converter graus de dureza e mg/L de forma errada pode levar a decisões equivocadas.",
+          "checklist": [
+            "Consultar referências das espécies",
+            "Medir o tanque e a água de origem",
+            "Registrar valores e unidades"
+          ]
+        },
+        {
+          "id": "testes-de-agua",
+          "title": "Realizando testes de água",
+          "summary": "Colete amostras, leia os reagentes corretamente e compare resultados ao longo do tempo.",
+          "objective": "Construir uma rotina de testes reproduzível e reconhecer quando confirmar um resultado inesperado.",
+          "body": [
+            "Use frascos limpos e identifique as amostras. Siga a sequência do kit, incluindo volume, preparo do reagente e tempo de leitura. Leia o comparador sob uma luz neutra e verifique validade, escala e unidade. Nunca devolva ao tanque uma amostra misturada a reagentes.",
+            "Registre data, horário e intervenções recentes. Dê atenção especial a amônia e nitrito durante ciclagem e após mudanças de lotação ou no filtro. Se o resultado for inesperado, repita com uma amostra nova. Se houver peixes ofegantes ou vários animais afetados, verifique imediatamente qualidade da água e oxigenação e procure orientação especializada."
+          ],
+          "concepts": [
+            "Amostra e controle de leitura",
+            "Validade, resolução e unidade",
+            "Histórico de resultados"
+          ],
+          "tip": "Use sempre a mesma iluminação para o cartão de cores. Fotografe a leitura quando isso ajudar a acompanhar o histórico.",
+          "checklist": [
+            "Conferir instruções e validade",
+            "Medir e anotar parâmetros e unidades",
+            "Repetir leituras inesperadas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "escolha-e-introducao",
+      "title": "Escolhendo e introduzindo os peixes",
+      "lessons": [
+        {
+          "id": "aquario-amazonico-100-litros",
+          "title": "Planejamento de um aquário amazônico de 100 litros",
+          "summary": "Use um projeto de 100 litros como exercício de compatibilidade e capacidade, considerando o tamanho adulto.",
+          "objective": "Avaliar um exemplo de montagem com fauna amazônica sem generalizar espécies ou aplicar uma regra fixa de lotação.",
+          "body": [
+            "Num tanque anunciado como 100 litros, considere as dimensões internas e o volume útil após colocar substrato, troncos e rochas. Compare as faixas de temperatura e dureza das espécies candidatas. A presença de duas espécies na Amazônia diz pouco sobre encontros naturais ou convivência, pois há bacias e ambientes muito diferentes.",
+            "Avalie o tamanho adulto, zonas de natação, necessidade de cardume, territorialidade e risco de predação. Um grupo de peixes ativos pode precisar de comprimento maior do que um tanque alto de igual volume oferece. Planeje introduções graduais e acompanhe reações da fauna e qualidade da água antes de ampliar a população."
+          ],
+          "concepts": [
+            "Volume útil e dimensões",
+            "Tamanho adulto e cardumes",
+            "Compatibilidade e lotação"
+          ],
+          "tip": "Use a busca do catálogo de espécies para comparar requisitos. Anote por que cada combinação faria sentido antes da compra.",
+          "checklist": [
+            "Registrar dimensões e volume útil",
+            "Comparar tamanho adulto, comportamento e parâmetros",
+            "Planejar fases de introdução"
+          ]
+        },
+        {
+          "id": "aclimatacao-dos-peixes",
+          "title": "Aclimatação dos peixes",
+          "summary": "Prepare a chegada dos peixes e escolha um método conforme espécie, transporte e diferenças de água.",
+          "objective": "Reduzir o estresse da chegada e transferir os peixes para um aquário de quarentena preparado.",
+          "body": [
+            "Planeje a transferência antes da compra. Confira a temperatura e os parâmetros do tanque já ciclado e peça ao fornecedor os dados da água de origem. Para escolher a aclimatação, considere a espécie, a diferença entre as águas e o tempo de transporte, principalmente quando a embalagem viajou por muitas horas.",
+            "Reduza luz e movimentação em volta do recipiente. Em viagens longas, evite improvisar uma aclimatação prolongada em água de transporte aberta: a mudança de pH pode aumentar o risco da amônia. Siga orientação específica do fornecedor ou de profissional qualificado. Evite adicionar a água da embalagem ao tanque e observe respiração e equilíbrio após a transferência."
+          ],
+          "concepts": [
+            "Estresse de transporte",
+            "Temperatura e diferenças de química",
+            "Transferência e observação"
+          ],
+          "tip": "Deixe recipiente e equipamentos prontos antes de abrir a embalagem. Durante a chegada, evite manipulações desnecessárias.",
+          "checklist": [
+            "Preparar o aquário de quarentena",
+            "Conferir transporte e parâmetros de origem",
+            "Observar os peixes após a introdução"
+          ]
+        },
+        {
+          "id": "quarentena",
+          "title": "Importância da quarentena",
+          "summary": "Organize a observação em um tanque separado, com água e utensílios próprios.",
+          "objective": "Preparar uma quarentena funcional para novos peixes e reconhecer situações em que é preciso buscar ajuda.",
+          "body": [
+            "Um aquário separado permite acompanhar animais recém-chegados antes que compartilhem água com a população estabelecida. Prepare filtragem biológica, temperatura compatível, refúgios fáceis de inspecionar e tampa se a espécie precisar. Use rede, balde e mangueira exclusivos para reduzir a transferência de organismos entre tanques.",
+            "Observe alimentação, respiração, nado e pele diariamente. Registre sinais incomuns e resultados de água. A duração da observação depende da espécie, da origem e do histórico, com orientação profissional quando necessário. Em caso de sinais persistentes ou graves, consulte um veterinário com experiência em peixes antes de medicar."
+          ],
+          "concepts": [
+            "Separação de água e equipamentos",
+            "Observação de recém-chegados",
+            "Avaliação antes de tratamento"
+          ],
+          "tip": "Identifique os utensílios com cores distintas. Assim fica mais fácil manter a rotina mesmo quando mais de uma pessoa cuida dos tanques.",
+          "checklist": [
+            "Preparar um tanque separado e ciclado",
+            "Separar rede e sifão",
+            "Registrar comportamento e parâmetros durante a observação"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alimentacao",
+      "title": "Alimentação",
+      "lessons": [
+        {
+          "id": "alimentacao-dos-peixes",
+          "title": "Como alimentar os peixes sem prejudicar a água",
+          "summary": "Ajuste o alimento à espécie, acompanhe o consumo e reduza sobras.",
+          "objective": "Escolher o alimento por necessidade nutricional e comportamento de alimentação, com uma rotina que evite acúmulo de resíduos.",
+          "body": [
+            "Use alimento adequado à espécie, ao tamanho da boca e à região em que o peixe se alimenta. Alguns procuram partículas na superfície, outros comem no fundo ou em horários menos iluminados. Observe o grupo inteiro para confirmar que indivíduos mais tímidos conseguem comer.",
+            "Ofereça porções pequenas e acompanhe o consumo. Recolha sobras visíveis e corrija a próxima porção. A frequência depende de espécie, idade e condição dos animais. Sobras se decompõem e aumentam a carga sobre o filtro. Se ocorrer recusa persistente, investigue água, ambiente, comportamento e saúde antes de trocar tudo na dieta."
+          ],
+          "concepts": [
+            "Dieta por espécie",
+            "Acesso ao alimento",
+            "Sobras e qualidade da água"
+          ],
+          "tip": "Na ausência de quem cuida normalmente, deixe porções separadas e instruções curtas para evitar alimentação duplicada.",
+          "checklist": [
+            "Escolher alimento e tamanho adequados",
+            "Observar a distribuição entre os peixes",
+            "Retirar sobras e registrar recusas persistentes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manutencao",
+      "title": "Manutenção",
+      "lessons": [
+        {
+          "id": "troca-parcial-de-agua",
+          "title": "Troca parcial de água",
+          "summary": "Monte uma rotina de TPA ajustada aos testes, à carga do tanque e à água de origem.",
+          "objective": "Executar trocas parciais com segurança e preservar o filtro biológico durante a rotina de manutenção.",
+          "body": [
+            "Use tendência dos testes, população, alimentação e fontes de resíduos para definir o volume e a frequência. Prepare a água de reposição e confira o condicionamento e a temperatura. Tenha o balde e o sifão exclusivos à mão. Desligue equipamentos que possam ficar expostos ou operar a seco, conforme as instruções do fabricante.",
+            "Retire a água prevista e reponha devagar. Se a espuma do filtro precisar de limpeza, aproveite parte da água retirada para enxaguá-la suavemente. Preserve as mídias biológicas e evite substituir todas de uma vez. No fim, confira funcionamento do filtro e do aquecedor e anote quanto trocou. Completar o nível de evaporação repõe água, mas não remove os resíduos dissolvidos."
+          ],
+          "concepts": [
+            "Troca parcial e reposição de evaporação",
+            "Preparação da reposição",
+            "Preservação da filtragem biológica"
+          ],
+          "tip": "Escreva a rotina numa ordem que facilite o hábito: preparar, desligar se necessário, retirar, repor, religar e conferir.",
+          "checklist": [
+            "Testar a água e definir o volume",
+            "Preparar a reposição e proteger os equipamentos",
+            "Conferir filtro e temperatura depois da troca"
+          ]
+        },
+        {
+          "id": "sifonagem-do-aquario",
+          "title": "Sifonagem do aquário",
+          "summary": "Retire resíduos do fundo controlando o fluxo e protegendo peixes, plantas e substrato.",
+          "objective": "Ajustar a técnica ao tipo de fundo e combinar a sifonagem com o volume planejado da troca de água.",
+          "body": [
+            "Prepare um balde exclusivo abaixo do nível do aquário e use um sifão com escorva própria. Evite iniciar o fluxo com a boca. Observe o caminho da mangueira e use proteção ou uma vazão menor se houver alevinos ou animais pequenos. Aperte a mangueira para reduzir a sucção quando precisar.",
+            "Em areia ou próximo de raízes, faça passadas superficiais para recolher resíduos sem desmanchar o plantio. Em cascalho, limpe por setores para manter o controle. Pare quando atingir o volume definido para a troca. Observe o aquário em seguida e ajuste o fluxo e a zona de limpeza na próxima vez."
+          ],
+          "concepts": [
+            "Escorva e controle de vazão",
+            "Limpeza por setores",
+            "Proteção de raízes e animais pequenos"
+          ],
+          "tip": "Confira o recipiente antes de descartar a água. Peixes muito pequenos e invertebrados às vezes passam despercebidos durante a limpeza.",
+          "checklist": [
+            "Preparar balde exclusivo e sifão",
+            "Regular o fluxo conforme o fundo e os animais",
+            "Parar no volume planejado e conferir o balde"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aquario-plantado",
+      "title": "Aquário plantado",
+      "lessons": [
+        {
+          "id": "plantado-sem-co2",
+          "title": "Aquário plantado sem CO₂",
+          "summary": "Escolha plantas e iluminação compatíveis com um sistema sem injeção de gás carbônico.",
+          "objective": "Planejar um aquário plantado de menor demanda técnica e aprender a observar o crescimento e as algas.",
+          "body": [
+            "Sem injeção de CO₂, escolha plantas que tolerem iluminação moderada e crescimento lento. Anubias e algumas samambaias aquáticas são exemplos, dependendo da espécie. Distribua as plantas de acordo com o porte adulto e a sombra que troncos ou plantas altas produzem.",
+            "Use iluminação regular controlada por temporizador e avalie as mudanças ao longo de semanas. Aumentar a luz eleva a demanda de recursos e pode favorecer algas se o sistema ficar desequilibrado. Remova folhas deterioradas e observe brotações antes de ajustar luz ou nutrientes. Algas em pequena quantidade fazem parte do ecossistema."
+          ],
+          "concepts": [
+            "Plantas de baixa demanda",
+            "Iluminação e fotoperíodo",
+            "Observação de algas e crescimento"
+          ],
+          "tip": "Fotografe o mesmo ponto a cada semana. Fica mais fácil notar brotações, sombreamento e mudanças após ajustar o temporizador.",
+          "checklist": [
+            "Selecionar plantas compatíveis com a luz",
+            "Definir uma rotina de iluminação",
+            "Acompanhar brotações e algas antes de ajustar o manejo"
+          ]
+        },
+        {
+          "id": "plantio-para-iniciantes",
+          "title": "Plantio para iniciantes",
+          "summary": "Aprenda a posicionar plantas de caule, de roseta e de rizoma sem danificar o crescimento.",
+          "objective": "Identificar como plantar cada grupo e distribuir a vegetação considerando o espaço que ela vai ocupar.",
+          "body": [
+            "Separe plantas de caule em pequenos grupos e dê espaço para que a luz chegue às folhas inferiores. Nas plantas de roseta, acomode as raízes com cuidado e deixe a região de crescimento livre. Fixe epífitas como Anubias a rochas ou troncos e mantenha o rizoma exposto para evitar apodrecimento.",
+            "Use pinça se ajudar a posicionar as plantas e cubra as raízes apropriadas sem compactar demais o fundo. Algumas plantas mudam a aparência ao passar do cultivo emerso para submerso. Retire partes em decomposição e procure brotações antes de decidir se a planta precisa de outra posição."
+          ],
+          "concepts": [
+            "Caule, roseta e rizoma",
+            "Plantas epífitas e enraizadas",
+            "Adaptação submersa"
+          ],
+          "tip": "Marque o nome e a posição de cada planta após plantar. Depois de algumas semanas, compare como reagiram à luz e ao fluxo daquele ponto.",
+          "checklist": [
+            "Identificar a estrutura das plantas",
+            "Manter rizomas e pontos de crescimento livres",
+            "Observar brotações e retirar folhas em decomposição"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saude-e-prevencao",
+      "title": "Saúde dos peixes e prevenção",
+      "lessons": [
+        {
+          "id": "sinais-de-desconforto-e-doencas",
+          "title": "Identificando sinais de desconforto e doenças",
+          "summary": "Observe alterações de comportamento e confira o ambiente antes de tirar conclusões.",
+          "objective": "Reconhecer sinais de alerta, registrar o que mudou e saber quando procurar um veterinário com experiência em peixes.",
+          "body": [
+            "Compare o comportamento atual com a rotina normal da espécie. Nado desorientado, respiração acelerada, falta de apetite, isolamento, feridas ou alterações de cor podem indicar estresse ou doença. Um mesmo sinal pode ter origens diferentes, incluindo qualidade da água, disputas e problemas de saúde.",
+            "Se vários peixes mudarem de comportamento de uma vez, verifique água, temperatura, oxigenação e funcionamento do filtro. Anote eventos recentes, como chegada de animais ou limpeza. Procure atendimento especializado quando houver sinais graves ou persistentes. Medicações sem diagnóstico podem afetar fauna, plantas e filtro e dificultar a avaliação."
+          ],
+          "concepts": [
+            "Comportamento de referência",
+            "Qualidade da água e sinais inespecíficos",
+            "Histórico para avaliação profissional"
+          ],
+          "tip": "Um vídeo curto do comportamento, acompanhado dos testes e do histórico, ajuda o profissional a entender o que você observou.",
+          "checklist": [
+            "Anotar sintomas e quantidade de animais afetados",
+            "Checar água, oxigenação e equipamentos",
+            "Procurar ajuda quando os sinais forem graves ou persistentes"
+          ]
+        },
+        {
+          "id": "erros-comuns-dos-iniciantes",
+          "title": "Os erros mais comuns dos iniciantes",
+          "summary": "Revise superlotação, excesso de alimento, luz desregulada e manutenção que desestabiliza o filtro.",
+          "objective": "Criar uma rotina de prevenção e reconhecer os erros que podem comprometer a estabilidade do aquário.",
+          "body": [
+            "Os problemas costumam se acumular: peixes entram cedo, a população cresce rápido e o filtro recebe mais resíduos do que consegue processar. Confirme a ciclagem com testes, introduza os peixes gradualmente e ajuste a alimentação. Ao limpar, preserve as mídias biológicas. Evite mudanças simultâneas que escondam a origem de um problema.",
+            "Para acompanhar algas, observe primeiro a luz, a incidência de sol, os resíduos e a saúde das plantas. Compare as medições e anotações antes de ajustar a rotina. Priorize o bem-estar da fauna com água adequada, alimentação e refúgios. Afaste a pressa: mesmo um aquário maduro requer observação e manutenção regulares."
+          ],
+          "concepts": [
+            "Introdução gradual e lotação adequada",
+            "Equilíbrio entre luz, plantas e resíduos",
+            "Rotina preventiva"
+          ],
+          "tip": "Reserve um horário fixo para revisar testes, temperatura, fluxo e comportamento. Registre uma mudança por vez sempre que o caso permitir.",
+          "checklist": [
+            "Rever lotação, alimentação e testes",
+            "Inspecionar luz, filtro e áreas com resíduos",
+            "Programar a próxima inspeção e troca parcial"
+          ]
+        }
+      ]
+    }
+  ]
+}

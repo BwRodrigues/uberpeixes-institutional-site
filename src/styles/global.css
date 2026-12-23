@@ -67,10 +67,11 @@ img {
 }
 .header nav {
   display: flex;
+  flex-wrap: wrap;
   order: 3;
   width: 100%;
   justify-content: space-between;
-  gap: 16px;
+  gap: 0 12px;
   font-size: 13px;
 }
 .header nav a {

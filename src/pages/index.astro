@@ -93,6 +93,7 @@ const gallery = [
         <a href="#galeria">Nosso universo</a>
         <a href="#visite">Visite</a>
         <a href="/especies/">Espécies</a>
+        <a href="/academia/">Academia</a>
       </nav>
       <a
         class="button button-small"
@@ -183,6 +184,18 @@ const gallery = [
           </a>
         </div>
       </section>
+      <aside class="home-academy wrap" aria-labelledby="home-academy-title">
+        <div>
+          <h2 id="home-academy-title">Academia Uberpeixes</h2>
+          <p>
+            Aprenda a montar e cuidar do seu primeiro aquário de água doce.
+            Curso gratuito e sem cadastro.
+          </p>
+        </div>
+        <a class="underlined" href="/academia/">
+          Conhecer a Academia <Arrow />
+        </a>
+      </aside>
       <section
         class="gallery-section"
         id="galeria"
@@ -306,3 +319,26 @@ const gallery = [
     <SiteFooter />
   </body>
 </html>
+
+<style>
+  .home-academy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #f4f8ff;
+  }
+  .home-academy h2 {
+    font-size: 1.35rem;
+    letter-spacing: -0.03em;
+  }
+  .home-academy p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+</style>
