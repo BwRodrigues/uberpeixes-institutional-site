@@ -103,18 +103,8 @@ const [firstCourse] = courses;
                 data-academy-search
                 placeholder="Ex.: ciclagem, filtros, pH"
               />
-              <button
-                type="button"
-                class="academy-plain-button"
-                data-thumbnail-toggle
-                aria-pressed="false"
-                aria-describedby={`${course.id}-youtube-note`}
-              >
-                Exibir miniaturas do YouTube
-              </button>
               <p id={`${course.id}-youtube-note`} class="academy-note">
-                Seu navegador se conecta ao YouTube ao exibir as miniaturas ou
-                reproduzir uma aula.
+                Seu navegador se conecta ao YouTube ao reproduzir uma aula.
               </p>
             </div>
             <p
@@ -160,11 +150,15 @@ const [firstCourse] = courses;
                       data-video={lesson.video.id}
                       data-title={`YouTube: ${lesson.video.title}`}
                     >
-                      <div
-                        class="academy-card-stage"
-                        data-card-stage
-                        data-thumbnail={lesson.video.thumbnail}
-                      >
+                      <div class="academy-card-stage" data-card-stage>
+                        <img
+                          src={`/images/academy/thumbnails/${lesson.video.id}.jpg`}
+                          width="480"
+                          height="360"
+                          loading="lazy"
+                          decoding="async"
+                          alt=""
+                        />
                         <button
                           type="button"
                           class="academy-card-play"
@@ -190,22 +184,34 @@ const [firstCourse] = courses;
                         Fechar player
                       </button>
                     </div>
-                    <a class="academy-lesson-link" href={lesson.path}>
-                      <span class="academy-lesson-info">
-                        <span class="academy-lesson-label">
-                          Aula {lesson.order} ·{" "}
-                          {videoDuration(lesson.video.durationSeconds)}{" "}
-                          <strong data-lesson-completed={lesson.id} hidden>
-                            · Concluída
-                          </strong>
+                    <div class="academy-lesson-details">
+                      <a class="academy-lesson-link" href={lesson.path}>
+                        <span class="academy-lesson-info">
+                          <span class="academy-lesson-label">
+                            Aula {lesson.order} ·{" "}
+                            {videoDuration(lesson.video.durationSeconds)}{" "}
+                            <strong data-lesson-completed={lesson.id} hidden>
+                              · Concluída
+                            </strong>
+                          </span>
+                          <strong>{lesson.title}</strong>
+                          <span class="academy-note">{lesson.summary}</span>
                         </span>
-                        <strong>{lesson.title}</strong>
-                        <span class="academy-note">{lesson.summary}</span>
-                      </span>
-                      <span class="academy-lesson-arrow" aria-hidden="true">
-                        <Arrow />
-                      </span>
-                    </a>
+                        <span class="academy-lesson-arrow" aria-hidden="true">
+                          <Arrow />
+                        </span>
+                      </a>
+                      <p class="academy-note academy-lesson-credit">
+                        Vídeo de{" "}
+                        <a
+                          href={lesson.video.channelUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {lesson.video.channel}
+                        </a>
+                      </p>
+                    </div>
                   </li>
                 ))}
               </ol>
@@ -280,11 +286,6 @@ const [firstCourse] = courses;
     const modules = Array.from(
       course.querySelectorAll<HTMLElement>("[data-academy-module]"),
     );
-    const thumbnailButton = course.querySelector<HTMLButtonElement>(
-      "[data-thumbnail-toggle]",
-    )!;
-    const thumbnailSlots =
-      course.querySelectorAll<HTMLElement>("[data-thumbnail]");
     const lessonsByModule = modules.map((module) => ({
       module,
       lessons: Array.from(
@@ -356,25 +357,6 @@ const [firstCourse] = courses;
       close.addEventListener("click", () => closePlayer(true));
     }
 
-    thumbnailButton.addEventListener("click", () => {
-      const show = thumbnailButton.getAttribute("aria-pressed") !== "true";
-      thumbnailButton.setAttribute("aria-pressed", String(show));
-      for (const slot of thumbnailSlots) {
-        if (!show) {
-          slot.querySelector("img")?.remove();
-          continue;
-        }
-        if (!slot.dataset.thumbnail) continue;
-        const img = new Image();
-        img.alt = "";
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.referrerPolicy = "no-referrer";
-        img.addEventListener("error", () => img.remove(), { once: true });
-        slot.prepend(img);
-        img.src = slot.dataset.thumbnail;
-      }
-    });
     course.querySelector<HTMLElement>("[data-catalog-tools]")!.hidden = false;
   }
 </script>
