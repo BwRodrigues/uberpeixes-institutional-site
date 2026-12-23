@@ -105,18 +105,14 @@ test("progress resumes in the browser, syncs across tabs, and resets", async ({
   ).toBeVisible();
 });
 
-test("catalog videos play in place after opt-in and the lesson player keeps its official links", async ({
+test("catalog shows thumbnails and channel credits before loading the YouTube player on demand", async ({
   page,
 }) => {
   const requests: string[] = [];
   await page.route(
     /^https:\/\/(?:i\.ytimg\.com|www\.youtube-nocookie\.com)\//,
     (route) => {
-      const url = route.request().url();
-      requests.push(url);
-      if (url.startsWith("https://i.ytimg.com/")) {
-        return route.fulfill({ path: "public/icons/official-v2/icon-32.png" });
-      }
+      requests.push(route.request().url());
       return route.fulfill({ status: 200, body: "" });
     },
   );
@@ -129,24 +125,21 @@ test("catalog videos play in place after opt-in and the lesson player keeps its 
   const stage = firstCard.locator("[data-card-stage]");
   const bounds = (await stage.boundingBox())!;
   expect(bounds.height).toBeCloseTo((bounds.width * 9) / 16, 0);
-  const thumbnails = page.getByRole("button", {
-    name: "Exibir miniaturas do YouTube",
-  });
-  await thumbnails.click();
+  await expect(page.locator("[data-card-stage] img")).toHaveCount(20);
+  await expect(page.locator(".academy-lesson-credit a")).toHaveCount(20);
+  await expect(
+    firstCard.getByRole("link", { name: "Amantes do Aquarismo" }),
+  ).toHaveAttribute("href", "https://www.youtube.com/@AmantesdoAquarismo");
   await stage.scrollIntoViewIfNeeded();
   const poster = stage.locator("img");
   await expect(poster).toHaveAttribute(
     "src",
-    /^https:\/\/i\.ytimg\.com\/vi\/H1REbShqQlI\//,
+    "/images/academy/thumbnails/H1REbShqQlI.jpg",
   );
   await expect
     .poll(() => poster.evaluate((img: HTMLImageElement) => img.naturalWidth))
     .toBeGreaterThan(0);
-  expect(
-    requests.some((url) => url.includes("youtube-nocookie.com")),
-  ).toBeFalsy();
-  await thumbnails.click();
-  await expect(page.locator("[data-card-stage] img")).toHaveCount(0);
+  expect(requests).toEqual([]);
 
   await firstCard.getByRole("button", { name: /Reproduzir aqui/ }).click();
   await expect(page).toHaveURL(new RegExp(`${academy}$`));
@@ -225,11 +218,10 @@ test("lesson navigation and reading work with JavaScript disabled", async ({
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto(academy);
+  const firstCard = page.locator("[data-academy-lesson]").first();
+  await expect(firstCard.locator("[data-card-stage] img")).toBeVisible();
   await expect(
-    page
-      .locator("[data-academy-lesson]")
-      .first()
-      .getByRole("link", { name: "Assistir no YouTube" }),
+    firstCard.getByRole("link", { name: "Assistir no YouTube" }),
   ).toHaveAttribute("href", "https://www.youtube.com/watch?v=H1REbShqQlI");
   await page.keyboard.press("Tab");
   await expect(

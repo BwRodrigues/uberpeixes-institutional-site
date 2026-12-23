@@ -8,7 +8,7 @@ Em 22/12/2026, as páginas públicas de cada vídeo retornaram `playabilityStatu
 
 A adequação temática foi conferida pelo título e pela descrição pública, quando disponível. Essa conferência não equivale a assistir todos os vídeos de ponta a ponta. Os textos das aulas são independentes e não atribuem explicações aos criadores. Exemplos de produtos, montagens e faunas são do contexto de cada criador. O site usa o [player oficial em modo de privacidade aprimorada](https://support.google.com/youtube/answer/171780?hl=pt-BR), carregado após ação do visitante.
 
-Na lista de aulas, o botão de miniaturas carrega as imagens oficiais do YouTube sob demanda. Cada card abre seu próprio player ao selecionar **Reproduzir aqui**. O catálogo mantém um player aberto por vez e o remove quando o visitante o fecha, troca de aula em vídeo ou aplica um filtro que oculta o card.
+Na lista de aulas, as miniaturas oficiais são servidas pelo próprio site e cada card credita o canal que publicou o vídeo. Cada card abre seu próprio player ao selecionar **Reproduzir aqui**. O catálogo mantém um player aberto por vez e o remove quando o visitante o fecha, troca de aula em vídeo ou aplica um filtro que oculta o card.
 
 Os 20 vídeos inicialmente indicados foram mantidos. Entre as alternativas, [5 ERROS MAIS COMUNS AO PLANTAR NO AQUÁRIO NOVO](https://www.youtube.com/watch?v=ubc1sAvj5Dw), do canal Pedra e Raiz, foi descartado por incorporação desativada (`playableInEmbed: false`, oEmbed HTTP 401). A alternativa de plantio foi completada com o vídeo de ABC do Aquarismo registrado na aula 18.
 
@@ -227,7 +227,7 @@ Módulo **Saúde dos peixes e prevenção**. [Abrir aula](https://uberpeixes-ins
 ## Manutenção
 
 1. Edite o currículo em `src/data/academy/agua-doce.json`. A ordem das listas define a sequência. Preserve IDs de aulas existentes para manter URLs e progresso.
-2. Para trocar um vídeo, confira disponibilidade, permissão de incorporar, adequação, duração, título original e canal no YouTube. Atualize `src/data/academy/agua-doce-videos.json` pela chave da aula, mantenha pelo menos duas alternativas distintas e registre aqui a data e o motivo.
+2. Para trocar um vídeo, confira disponibilidade, permissão de incorporar, adequação, duração, título original e canal no YouTube. Atualize `src/data/academy/agua-doce-videos.json` pela chave da aula, mantenha pelo menos duas alternativas distintas e registre aqui a data e o motivo. Salve o JPEG oficial do campo `thumbnail` em `public/images/academy/thumbnails/<id-do-vídeo>.jpg`.
 3. Para acrescentar um curso depois, cadastre um par currículo/curadoria em `src/data/academy/` e registre-o em `src/data/academy.ts`. A Academia, as rotas e o sitemap usam os mesmos dados.
 4. Rode `npm ci`, `npm run check`, `npm run test:seo`, `npm run build` e `npm test`. O workflow do GitHub usa Node.js 24. Confira o player oficial em uma aba normal antes da publicação se um vídeo mudar.
 5. A infraestrutura existente publica a `main` no Cloudflare Pages. O checkpoint local `checkpoint/academia-uberpeixes` marca a base anterior. Para rollback em produção, abra um revert do merge na `main` pelo fluxo de PR.

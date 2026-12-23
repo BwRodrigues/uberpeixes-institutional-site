@@ -352,6 +352,15 @@
 .academy-lesson-arrow {
   color: var(--academy-teal);
 }
+.academy-lesson-credit {
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+.academy-lesson-credit a {
+  color: var(--academy-teal);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 .academy-related,
 .academy-tip {
   padding: clamp(16px, 3vw, 28px);
@@ -586,7 +595,7 @@
     grid-template-columns: minmax(356px, 1.15fr) minmax(0, 1fr);
     align-items: start;
   }
-  .academy-lesson-link {
+  .academy-lesson-details {
     align-self: center;
   }
 }
